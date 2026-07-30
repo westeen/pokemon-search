@@ -9,7 +9,11 @@ async function fetchdata() {
         }
 
         const data = await response.json();
-        console.log(data);
+        const pokemonsprite = data.sprites.front_default;
+        const imgpokemon = document.getElementById("pokemonsprite");
+
+        imgpokemon.src = pokemonsprite;
+        imgpokemon.style.display = "block";
         
     } catch (error) {
         console.error(error);
