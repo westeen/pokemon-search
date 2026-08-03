@@ -19,3 +19,4 @@ async function fetchdata() {
         console.error(error);
     }
 }
+
