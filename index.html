@@ -8,6 +8,10 @@
 </head>
 <body>
 
+    <select id="type-select" onchange="fetchByType(this.value)">
+        <option value="">Select type</option>
+    </select>
+    
 
     <input type="text" id="pokemonname" placeholder="Enter name">
     <button onclick="fetchdata()">Search pokemon</button><br>
@@ -18,6 +22,7 @@
 
     <script src="pokemons.js"></script>
     <script src="index.js"></script>
+    <script src="type.js"></script>
     
 </body>
 </html>
