@@ -1,0 +1,40 @@
+const pokemonContainer = document.getElementById('pokemon');
+let pokemon = [];
+
+
+const fetchPokemon = async () => {
+
+    try {
+        const response = await fetch('https://pokeapi.co/api/v2/pokemon?limit=20&offset=0');
+        const data = await response.json();
+        const list = data.results || [];
+
+
+        const detailPromises = list.map(item => fetch(item.url).then(r => r.json()).catch(() => null));
+        const details = await Promise.all(detailPromises);
+
+        pokemon = details.filter(Boolean).map(d => ({
+            id: d.id,
+            name: d.name,
+            sprite: (d.sprites && d.sprites.other && d.sprites.other['official-artwork'] 
+                && d.sprites.other['official-artwork'].front_default) 
+                || (d.sprites && d.sprites.front_default) || ''
+        }));
+    } catch (error) {
+        pokemonContainer.innerHTML = '<li>Failed to load :(</li>';
+        return;
+    }
+
+    let template = '';
+    pokemon.forEach((p, index) => {
+        template += `
+            <li>
+                ${p.sprite ? `<img src="${p.sprite}" alt="${p.name}">` : ''}
+                <div class="name">${index + 1}. ${p.name}</div>
+            </li>
+        `;
+    });
+
+    pokemonContainer.innerHTML = template;
+}
+fetchPokemon();
