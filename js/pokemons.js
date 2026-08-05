@@ -41,5 +41,24 @@ const fetchPokemon = async () => {
     });
 
     pokemonContainer.innerHTML = template;
+
+    
+  
 }
+
+function handleFavouriteClick(event) {
+        if (event.target.classList.contains('favourite-bttn')) {
+            if (event.target.classList.contains('is-favourite')) {
+                event.target.classList.remove('is-favourite');
+            }
+            else {
+                event.target.classList.add('is-favourite');
+            }        
+        }
+    }
+    
+
+    pokemonContainer.addEventListener('click', handleFavouriteClick);
 fetchPokemon();
+
+

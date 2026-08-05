@@ -23,8 +23,10 @@ async function fetchdata() {
             `).join('');
 
             statsPanel.innerHTML = `
+
                 <h2>${data.name}</h2>
                 <ul>${statsHtml}</ul>
+
             `;
         }
     } catch (error) {
