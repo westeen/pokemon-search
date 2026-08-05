@@ -1,19 +1,26 @@
 class PokemonDB {
 
-    saveToLocalStorage(pokemon) {
-        const pokemonss = this.getfromLocalStorage();
-        pokemonss.push(pokemon);
-        localStorage.setItem('pokemonss', JSON.stringify(pokemonss));
+    saveToLocalStorage(pokemons) {
+        const items = this.getFromLocalStorage();
+        const unique = items.some(item => item.id === pokemons.id);
+
+        if (!unique) {
+            items.push(pokemons);
+            localStorage.setItem('pokemonss', JSON.stringify(items));
+        }
     }
 
-    getfromLocalStorage() {
-        let pokemonss;
+    removeFromLocalStorage(id) {
+        const items = this.getFromLocalStorage();
+        const updated = items.filter(p => p.id != id);
+        localStorage.setItem('pokemonss', JSON.stringify(updated));
 
-        if (localStorage.getItem('pokemonss') === null) {
-            pokemonss = [];
-        } else {
-            pokemonss = JSON.parse(localStorage.getItem('pokemonss'));
-        }
-        return pokemonss;
+
+        
+    }
+
+    getFromLocalStorage() {
+        const stored = localStorage.getItem('pokemonss');
+        return stored ? JSON.parse(stored) : [];
     }
 }

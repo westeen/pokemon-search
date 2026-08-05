@@ -51,6 +51,7 @@ function handleFavouriteClick(event) {
             if (event.target.classList.contains('is-favourite')) {
                 event.target.classList.remove('is-favourite');
                 event.target.textContent = '+';
+                pokemonDB.removeFromLocalStorage(event.target.dataset.id);
             }
             else {
                 event.target.classList.add('is-favourite');
@@ -64,12 +65,16 @@ function handleFavouriteClick(event) {
                 }
                 //console.log(pokemonInfo);
                 pokemonDB.saveToLocalStorage(pokemonInfo);
-            }        
+            }
         }
-    }
-    
 
-    pokemonContainer.addEventListener('click', handleFavouriteClick);
+        if(event.target.classList.contains('remove-favoutite-bttn')) {
+            pokemonDB.removeFromLocalStorage(event.target.dataset.id);
+        }
+}
+   
+
+pokemonContainer.addEventListener('click', handleFavouriteClick);
 fetchPokemon();
 
 
