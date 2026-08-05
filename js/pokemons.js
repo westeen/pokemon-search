@@ -50,9 +50,11 @@ function handleFavouriteClick(event) {
         if (event.target.classList.contains('favourite-bttn')) {
             if (event.target.classList.contains('is-favourite')) {
                 event.target.classList.remove('is-favourite');
+                event.target.textContent = '+';
             }
             else {
                 event.target.classList.add('is-favourite');
+                event.target.textContent = '-';
             }        
         }
     }
