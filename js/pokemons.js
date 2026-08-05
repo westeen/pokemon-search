@@ -1,6 +1,6 @@
 const pokemonContainer = document.getElementById('pokemon');
 let pokemon = [];
-
+const pokemonDB = new PokemonDB();
 
 const fetchPokemon = async () => {
 
@@ -55,6 +55,15 @@ function handleFavouriteClick(event) {
             else {
                 event.target.classList.add('is-favourite');
                 event.target.textContent = '-';
+
+                const cardBody = event.target.parentElement;
+                const pokemonInfo = {
+                    id: event.target.dataset.id,
+                    name: cardBody.querySelector('.name').textContent,
+                    image: cardBody.querySelector('img').src
+                }
+                //console.log(pokemonInfo);
+                pokemonDB.saveToLocalStorage(pokemonInfo);
             }        
         }
     }

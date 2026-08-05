@@ -42,5 +42,7 @@ async function loadPokemonByType(typeName) {
     }
 }
 
+
+
 typeSelect.addEventListener('change', () => loadPokemonByType(typeSelect.value));
 loadTypes();
