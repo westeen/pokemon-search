@@ -27,9 +27,13 @@ async function loadPokemonByType(typeName) {
 
         pokemonList.innerHTML = pokemons.map((p, i) => `
             <li>
+                <button type="button" data-id="${p.id}" class ="favourite-bttn btn btn-outline-info">
+                +
+                </button>
                 <img src="${p.sprites.other['official-artwork'].front_default 
                     || p.sprites.front_default}" alt="${p.name}">
                 <div class="name">${i + 1}. ${p.name}</div>
+                
             </li>
         `).join('');
 

@@ -29,8 +29,13 @@ const fetchPokemon = async () => {
     pokemon.forEach((p, index) => {
         template += `
             <li>
+
+                <button type="button" data-id="${p.id}" class ="favourite-bttn btn btn-outline-info">
+                    +
+                </button>
                 ${p.sprite ? `<img src="${p.sprite}" alt="${p.name}">` : ''}
                 <div class="name">${index + 1}. ${p.name}</div>
+                
             </li>
         `;
     });
