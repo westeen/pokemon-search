@@ -63,13 +63,14 @@ function handleFavouriteClick(event) {
                     name: cardBody.querySelector('.name').textContent,
                     image: cardBody.querySelector('img').src
                 }
-                //console.log(pokemonInfo);
                 pokemonDB.saveToLocalStorage(pokemonInfo);
+                renderFavourites();
             }
         }
 
         if(event.target.classList.contains('remove-favoutite-bttn')) {
             pokemonDB.removeFromLocalStorage(event.target.dataset.id);
+            renderFavourites();
         }
 }
    

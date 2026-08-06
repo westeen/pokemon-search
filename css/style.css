@@ -145,3 +145,11 @@ img {
   background: rgb(64, 131, 217);
   color: white;
 }
+
+.favouritelist {
+    margin: 20px;
+}
+
+.fav-items {
+    margin-bottom: 10px;
+}

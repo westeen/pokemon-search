@@ -8,6 +8,8 @@ class PokemonDB {
             items.push(pokemons);
             localStorage.setItem('pokemonss', JSON.stringify(items));
         }
+
+       
     }
 
     removeFromLocalStorage(id) {
@@ -23,4 +25,6 @@ class PokemonDB {
         const stored = localStorage.getItem('pokemonss');
         return stored ? JSON.parse(stored) : [];
     }
+
+          
 }

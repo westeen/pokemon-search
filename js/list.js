@@ -1,0 +1,45 @@
+let favouritelist = [];
+
+function loadFavourites(name, image, id) {
+    const favList = favouritelist.find(p => p.id === id);
+    if (favList) {
+        favList.quantity++;
+    }
+    else {
+        favouritelist.push({ name, image, id, quantity: 1 });
+    }
+
+    renderFavourites();
+}
+
+function removeFavourites(id) {
+    favouritelist = favouritelist.filter(p => p.id !== id);
+    renderFavourites();
+}
+
+function renderFavourites() {
+    const favItems = document.getElementById('fav-items');
+    if (!favItems) return;
+
+    favouritelist = JSON.parse(localStorage.getItem('pokemonss') || '[]');
+
+    favItems.innerHTML = favouritelist.map(p => `
+        <li>
+            <img src="${p.image}" alt="${p.name}">
+            <div class="name">${p.name}</div>
+            <button type="button" data-id="${p.id}" class="remove-favoutite-bttn btn btn-outline-danger">Remove</button>
+        </li>
+    `).join('');
+}
+
+function handleFavouriteListClick(event) {
+    if (event.target.classList.contains('remove-favoutite-bttn')) {
+        const id = event.target.dataset.id;
+        const db = new PokemonDB();
+        db.removeFromLocalStorage(id);
+        renderFavourites();
+    }
+}
+
+document.getElementById('fav-items')?.addEventListener('click', handleFavouriteListClick);
+renderFavourites();
