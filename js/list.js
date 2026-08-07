@@ -23,13 +23,15 @@ function renderFavourites() {
 
     const favouritelist = JSON.parse(localStorage.getItem('pokemonss') || '[]');
 
+
     favItems.innerHTML = favouritelist.map(p => `
         <li>
+            <button type="button" data-id="${p.id}" class="remove-favoutite-bttn btn btn-outline-danger">
+            -
+            </button>
             <img src="${p.image}" alt="${p.name}">
             <div class="name-fav">${p.name}</div>
-            <button type="button" data-id="${p.id}" class="remove-favoutite-bttn btn btn-outline-danger">
-            Remove
-            </button>
+            
         </li>
     `).join('');
 }
@@ -42,6 +44,7 @@ function handleFavouriteListClick(event) {
         renderFavourites();
     }
 }
+
 
 document.getElementById('fav-items')?.addEventListener('click', handleFavouriteListClick);
 renderFavourites();
