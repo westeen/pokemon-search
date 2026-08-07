@@ -21,13 +21,15 @@ function renderFavourites() {
     const favItems = document.getElementById('fav-items');
     if (!favItems) return;
 
-    favouritelist = JSON.parse(localStorage.getItem('pokemonss') || '[]');
+    const favouritelist = JSON.parse(localStorage.getItem('pokemonss') || '[]');
 
     favItems.innerHTML = favouritelist.map(p => `
         <li>
             <img src="${p.image}" alt="${p.name}">
-            <div class="name">${p.name}</div>
-            <button type="button" data-id="${p.id}" class="remove-favoutite-bttn btn btn-outline-danger">Remove</button>
+            <div class="name-fav">${p.name}</div>
+            <button type="button" data-id="${p.id}" class="remove-favoutite-bttn btn btn-outline-danger">
+            Remove
+            </button>
         </li>
     `).join('');
 }

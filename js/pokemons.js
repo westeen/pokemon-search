@@ -28,7 +28,7 @@ const fetchPokemon = async () => {
     let template = '';
     pokemon.forEach((p, index) => {
         template += `
-            <li>
+            <li data-id="${p.id}">
 
                 <button type="button" data-id="${p.id}" class ="favourite-bttn btn btn-outline-info">
                     +
@@ -47,11 +47,14 @@ const fetchPokemon = async () => {
 }
 
 function handleFavouriteClick(event) {
+    
         if (event.target.classList.contains('favourite-bttn')) {
             if (event.target.classList.contains('is-favourite')) {
                 event.target.classList.remove('is-favourite');
                 event.target.textContent = '+';
                 pokemonDB.removeFromLocalStorage(event.target.dataset.id);
+                
+                renderFavourites();
             }
             else {
                 event.target.classList.add('is-favourite');
@@ -68,14 +71,19 @@ function handleFavouriteClick(event) {
             }
         }
 
-        if(event.target.classList.contains('remove-favoutite-bttn')) {
-            pokemonDB.removeFromLocalStorage(event.target.dataset.id);
-            renderFavourites();
-        }
+        if (event.target.classList.contains('remove-favoutite-bttn')) {
+            const id = event.target.dataset.id;
+            pokemonDB.removeFromLocalStorage(id);
+            const mainBtn = document.querySelector(`.favourite-bttn[data-id="${id}"]`);
+
+            if (mainBtn) {
+                mainBtn.classList.remove('is-favourite');
+                mainBtn.textContent = '+';
+            }
+
+    renderFavourites();
 }
-   
+}  
 
-pokemonContainer.addEventListener('click', handleFavouriteClick);
+document.addEventListener('click', handleFavouriteClick);
 fetchPokemon();
-
-
